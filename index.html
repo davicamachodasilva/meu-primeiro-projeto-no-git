@@ -1,0 +1,741 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <title>SkyClear - Painel de Embarque</title>
+
+    <style>
+      :root {
+        --azul-principal: #5fafff;
+        --azul-escuro: #002d62;
+        --azul-ceu: #e3f2fd;
+
+        --status-livre: #a9ebb9;
+        --status-prioridade: #ff9500;
+        --status-alerta: #ff3b30;
+
+        --fundo-card: #f4f6f9;
+        --fundo-principal: #ffffff;
+
+        --texto-principal: #1c1c1e;
+        --texto-secundario: #8e8e93;
+
+        --cor-borda: #d1d1d6;
+        --cor-borda-escura: #1c1c1e;
+        --cor-borda-escura-transparente: #1c1c1e94;
+        --cor-borda-escura-transparente2: #1c1c1e31;
+      }
+
+      *,
+      *::after,
+      *::before {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        list-style-type: none;
+      }
+
+      body {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        flex-direction: column;
+        font-family: "Inter", sans-serif;
+        background-color: var(--fundo-principal);
+        padding: 15px 10px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .titulo_area {
+        width: 100%;
+        min-height: 10vh;
+        background-color: transparent;
+      }
+
+      .titulo_area span {
+        cursor: pointer;
+      }
+
+      .titulo_area h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        color: var(--texto-principal);
+      }
+
+      .titulo_area p {
+        color: var(--texto-secundario);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+      }
+
+      .embarque {
+        width: 100%;
+        border: 2px dashed var(--cor-borda-escura-transparente);
+        border-radius: 10px;
+        background-color: var(--fundo-card);
+        font-size: 2.2rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        cursor: pointer;
+        padding: 25px 20px;
+      }
+
+      .embarque_conteudo {
+        width: 100%;
+      }
+
+      .embarque_conteudo button {
+        min-width: 160px;
+        height: 48px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        background-color: var(--azul-escuro);
+        border-radius: 10px;
+        color: rgb(255, 255, 255);
+        border: 2px solid transparent;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        margin: 10px 10px 0px 15px;
+        padding: 10px;
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+      }
+
+      .embarque_conteudo button:hover {
+        transform: translateY(-5px);
+      }
+
+      .embarque_conteudo button:active {
+        transform: translateY(1px);
+      }
+
+      .embarque_conteudo button span {
+        margin-right: 12px;
+      }
+
+      .embarque_conteudo .infos {
+        display: flex;
+        justify-content: space-between;
+        width: 98%;
+      }
+
+      .embarque_conteudo .infos p,
+      .fa-circle-check {
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: var(--texto-principal);
+      }
+
+      .embarque_conteudo p {
+        color: var(--texto-secundario);
+        font-size: clamp(1.4rem, 5vw, 1.8rem);
+        margin-left: 20px;
+      }
+
+      .opcoes {
+        width: 100%;
+        background-color: white;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        border-radius: 10px;
+        padding: 25px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .opcoes_form {
+        display: flex;
+        width: 100%;
+        margin-left: 20px;
+      }
+
+      .opcoes_input {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .opcoes_input label {
+        font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+        font-weight: 600;
+        color: var(--texto-secundario);
+        margin-bottom: 10px;
+      }
+
+      .opcoes_input input {
+        width: 100%;
+        height: 48px;
+        border: 2px solid transparent;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        border-radius: 10px;
+        font-size: 1rem;
+        padding: 5px;
+        transition: box-shadow 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .opcoes_input input:focus {
+        outline: none;
+        box-shadow: 0px 0px 2px 5px var(--azul-principal);
+      }
+
+      .opcoes_butoes {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+
+      .opcoes_butoes button {
+        min-width: 160px;
+        height: 48px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        background-color: var(--azul-escuro);
+        border-radius: 10px;
+        color: rgb(255, 255, 255);
+        border: 2px solid transparent;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        margin: 10px 10px 0px 15px;
+        padding: 10px;
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+      }
+
+      .opcoes_butoes button span {
+        margin-right: 12px;
+      }
+
+      .opcoes_butoes button:hover {
+        transform: translateY(-5px);
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .opcoes_butoes button:active {
+        transform: translateY(1px);
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .fila {
+        width: 100%;
+        height: 30vh;
+      }
+
+      .fila h2 {
+        color: var(--texto-principal);
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+      }
+
+      .fila_lista {
+        width: 100%;
+        min-height: 30vh;
+        background-color: white;
+        border-radius: 10px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .linha {
+        margin-top: 50px;
+        width: 100%;
+        min-height: 0.3vh;
+        background-color: var(--cor-borda-escura);
+      }
+
+      .total {
+        width: 100%;
+        min-height: 4.7vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-left: 30px;
+        min-width: 200px;
+        max-width: 100%;
+        margin-top: 10px;
+        margin-left: 20px;
+      }
+
+      .info p {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .quant_fila {
+        display: flex;
+        justify-content: center;
+        flex-direction: column-reverse;
+        align-items: center;
+        color: var(--azul-escuro);
+        font-size: clamp(1.3rem, 3vw, 1.6rem);
+        font-weight: 600;
+      }
+
+      .quant_fila span {
+        color: var(--texto-principal);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        font-weight: 600;
+      }
+
+      .quant_fila_prio {
+        display: flex;
+        justify-content: center;
+        flex-direction: column-reverse;
+        align-items: center;
+        color: var(--azul-principal);
+        font-size: clamp(1.3rem, 3vw, 1.6rem);
+        font-weight: 600;
+      }
+
+      .quant_fila_prio span {
+        color: var(--texto-principal);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        font-weight: 600;
+      }
+
+      .fila_option {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .fila_option button {
+        min-width: 160px;
+        height: 48px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        background-color: var(--azul-escuro);
+        border-radius: 10px;
+        color: rgb(255, 255, 255);
+        border: 2px solid transparent;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        padding: 10px;
+        margin-left: 20px;
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+      }
+
+      .fila_option button span {
+        margin-right: 12px;
+      }
+
+      .fila_option button:hover {
+        transform: translateY(-5px);
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .fila_option button:active {
+        transform: translateY(1px);
+        transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .fila_lista {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .fila_lista li {
+        width: 100%;
+        background-color: white;
+        box-shadow: 0px 0px 3px 0px rgb(110, 110, 110);
+        border-radius: 10px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 25px;
+        font-size: 2rem;
+
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .fila_lista li button {
+        font-size: 2.4rem;
+        color: var(--texto-principal);
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        cursor: pointer;
+      }
+
+      .numero {
+        background-color: var(--azul-ceu);
+        color: var(--texto-principal);
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid var(--cor-borda-escura);
+        border-radius: 50%;
+      }
+
+      .drop_zones {
+        width: 100%;
+        border: 2px solid var(--cor-borda-escura-transparente);
+        border-radius: 10px;
+        background-color: var(--fundo-card);
+        font-size: 2.2rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: start;
+        align-items: flex-start;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .drop_zones_fila {
+        width: 50%;
+        min-height: 250px;
+        background-color: var(--fundo-card);
+        font-size: 2.2rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 5px 10px;
+      }
+
+      .drop_zones_fila:nth-child(1) {
+        border-right: 2px solid var(--cor-borda-escura-transparente);
+        border-radius: 10px 0px 0px 10px;
+      }
+
+      .drop_zones_fila:nth-child(2) {
+        border-radius: 0px 10px 10px 0px;
+      }
+
+      .drop_zones_fila ul {
+        background-color: var(--fundo-card);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <section class="titulo_area">
+        <h1>
+          <span><i class="fa-brands fa-avianex"></i></span> SkyClear - Controle
+          de Portão
+        </h1>
+        <p>Gerenciamento do fluxo de embarque de passageiros</p>
+      </section>
+
+      <section class="embarque" id="embarque">
+        <div class="embarque_conteudo" id="embarque_conteudo">
+          <p id="item_inicial">
+            <span><i class="fa-solid fa-right-to-bracket"></i></span> Portão
+            livre. Aguardando liberação do comissário...
+          </p>
+        </div>
+      </section>
+
+      <section class="opcoes">
+        <form action="" class="opcoes_form">
+          <div class="opcoes_input">
+            <label for="">Adicionar passageiro</label>
+            <input
+              type="text"
+              id="inputNome"
+              placeholder="Digite o nome do passageiro"
+            />
+          </div>
+
+          <div class="opcoes_butoes">
+            <button type="button" onclick="adicionarAfila()">
+              <span><i class="fa-solid fa-plus"></i></span>Embarque Geral
+            </button>
+            <button type="button" onclick="adicionarAfilaPrio()">
+              <span><i class="fa-solid fa-star"></i></span>Embarque Prioritário
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="fila">
+        <div class="fila_option">
+          <h2>
+            <span><i class="fa-solid fa-clock"></i></span> Passageiros na fila
+            do portão: <span class="quantidade"></span>
+          </h2>
+          <div class="botoes">
+            <button onclick="colocarEmbarque()">
+              <span><i class="fa-solid fa-right-to-bracket"></i></span> Permitir
+              passagem
+            </button>
+            <button onclick="trocarFilas()">
+              <span><i class="fa-solid fa-arrows-turn-to-dots"></i></span>
+              Trocar tipo de fila
+            </button>
+          </div>
+
+          <!-- <div class="info">
+                    <p class="quant_fila" id="quant_fila"></p>
+                </div> -->
+        </div>
+        <div id="fila_itens">
+          <h2 style="margin-top: 15px">Fila única:</h2>
+          <ul class="fila_lista" id="fila_lista"></ul>
+          <!-- <article class="drop_zones">
+                    <div class="drop_zones_fila" id="dropzone">
+                        <div class="subtitulo">
+                            <h2>Fila geral </h2>
+                        </div>
+
+                        <ul class="fila_lista" id="fila_lista_geral">
+
+                        </ul>
+                    </div>
+
+                    <div class="drop_zones_fila" id="dropzone">
+                        <div class="subtitulo">
+                            <h2>Fila prioridades</h2>
+                        </div>
+
+                        <ul class="fila_lista" id="fila_lista_prioridade">
+
+                        </ul>
+                    </div>
+                </article> -->
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const item_inicial = document.getElementById("item_inicial");
+      const embarque = document.getElementById("embarque");
+      const embarque_conteudo = document.getElementById("embarque_conteudo");
+      const li_remover = document.getElementById("botao_remover");
+      const quant_fila = document.getElementById("quant_fila");
+      let inputNome = document.getElementById("inputNome");
+      const fila_itens = document.getElementById("fila_itens");
+
+      let num = 3;
+      const fila = [];
+      const fila_geral = [];
+      const fila_prioridade = [];
+
+      function proximoDafila() {
+        embarque_conteudo.innerHTML = "";
+        item_inicial.remove();
+        embarque.style.backgroundColor = "var( --status-livre)";
+        embarque.style.border =
+          " 2px solid var(--cor-borda-escura-transparente)";
+        embarque_conteudo.innerHTML += `  <div class="infos">
+                        <p id="name_proximo">${fila[0]}</p>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <button onclick="colocarEmbarque()"><span><i class="fa-solid fa-users"></i></span>Proximo da fila</button>
+                `;
+
+        remover(0);
+      }
+
+      function proximoDafilaGP() {
+        embarque_conteudo.innerHTML = "";
+        item_inicial.remove();
+        embarque.style.backgroundColor = "var( --status-livre)";
+        embarque.style.border =
+          " 2px solid var(--cor-borda-escura-transparente)";
+        if (fila_prioridade.length > 0) {
+          embarque_conteudo.innerHTML += `  <div class="infos">
+                        <p id="name_proximo">${fila_prioridade[0]}</p>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <button onclick="colocarEmbarque()"><span><i class="fa-solid fa-users"></i></span>Proximo da fila</button>
+                `;
+          removerP(0);
+        } else {
+          embarque_conteudo.innerHTML += `  <div class="infos">
+                        <p id="name_proximo">${fila_geral[0]}</p>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <button onclick="colocarEmbarque()"><span><i class="fa-solid fa-users"></i></span>Proximo da fila</button>
+                `;
+          removerG(0);
+        }
+      }
+
+      function adicionarAfila() {
+        if (inputNome.value === "") {
+          console.log("Nada digitado");
+        } else {
+          let nome = "";
+          nome = inputNome.value;
+          fila.push(nome);
+          fila_geral.push(nome);
+          console.log(nome + " Foi adicionado a fila");
+          inputNome.value = "";
+          monstrandoLista();
+        }
+      }
+
+      function adicionarAfilaPrio() {
+        if (inputNome.value.trim() === "") {
+          console.log("Nada digitado");
+        } else {
+          let nome = "";
+          nome = inputNome.value;
+          fila.unshift(nome);
+          fila_prioridade.unshift(nome);
+          console.log(nome + " Foi adicionado a fila com prioridade");
+          inputNome.value = "";
+          monstrandoLista();
+        }
+      }
+
+      function monstrandoLista() {
+        let fila_lista = document.getElementById("fila_lista");
+        let fila_lista_geral = document.getElementById("fila_lista_geral");
+        let fila_lista_prioridade = document.getElementById(
+          "fila_lista_prioridade",
+        );
+
+        if (fila_lista) {
+          fila_lista.innerHTML = "";
+          fila.forEach((e, i) => {
+            fila_lista.innerHTML += ` <li><div class="Caracteristicas"><span class="numero">${i + 1}</span> ${e}</div>  <button onclick="remover(${i})"> <i class="fa-solid fa-circle-xmark"></i></button></li> `;
+          });
+        } else if (fila_lista_geral && fila_lista_prioridade) {
+          fila_lista_geral.innerHTML = "";
+          fila_lista_prioridade.innerHTML = "";
+
+          fila_geral.forEach((e, i) => {
+            fila_lista_geral.innerHTML += ` <li><div class="Caracteristicas"><span class="numero">${i + 1}</span> ${e}</div>  <button onclick="removerG(${i})"> <i class="fa-solid fa-circle-xmark"></i></button></li> `;
+          });
+
+          fila_prioridade.forEach((e, i) => {
+            fila_lista_prioridade.innerHTML += ` <li><div class="Caracteristicas"><span class="numero">${i + 1}</span> ${e}</div>  <button onclick="removerP(${i})"> <i class="fa-solid fa-circle-xmark"></i></button></li> `;
+          });
+        }
+
+        if (quant_fila) {
+          quant_fila.innerHTML = fila.length;
+        } else {
+          console.log("Nenhum item na lista");
+        }
+      }
+
+      function colocarEmbarque() {
+        if (fila[0] == undefined) {
+          console.log("Nenhum item na lista");
+        } else {
+          if (
+            fila_itens.innerHTML ==
+            `<h2> Fila única: </h2> <ul class="fila_lista" id="fila_lista"></ul>`
+          ) {
+            proximoDafila();
+          } else {
+            proximoDafilaGP();
+          }
+        }
+      }
+
+      // function remover(i) {
+      //     fila.splice(i, 1)
+      //     monstrandoLista()
+      // }
+
+      function remover(i) {
+        let elementoRemover = fila[i];
+        let indiceElemento = fila.indexOf(elementoRemover);
+        if (indiceElemento !== -1) {
+          fila_geral.splice(indiceElemento, 1);
+        } else {
+          let indiceElemento2 = fila.indexOf(elementoRemover);
+          fila_prioridade.splice(indiceElemento2, 1);
+        }
+        fila.splice(i, 1);
+        monstrandoLista();
+      }
+
+      function removerG(i) {
+        let elementoRemover = fila_geral[i];
+        let indiceElemento = fila.indexOf(elementoRemover);
+        if (indiceElemento !== -1) {
+          fila.splice(indiceElemento, 1);
+        }
+        fila_geral.splice(i, 1);
+        monstrandoLista();
+      }
+
+      function removerP(i) {
+        let elementoRemover = fila_prioridade[i];
+        let indiceElemento = fila.indexOf(elementoRemover);
+        if (indiceElemento !== -1) {
+          fila.splice(indiceElemento, 1);
+        }
+        fila_prioridade.splice(i, 1);
+        monstrandoLista();
+      }
+
+      function trocarFilas() {
+        if (num % 2 == 0) {
+          fila_itens.innerHTML = `<h2> Fila única: </h2> <ul class="fila_lista" id="fila_lista"></ul>`;
+          num = num + 1;
+          monstrandoLista();
+        } else {
+          fila_itens.innerHTML = `<article class="drop_zones">
+                    <div class="drop_zones_fila" id="dropzone">
+                        <div class="subtitulo">
+                            <h2>Fila geral: </h2>
+                        </div>
+
+                        <ul class="fila_lista" id="fila_lista_geral">
+
+                        </ul>
+                    </div>
+
+                    <div class="drop_zones_fila" id="dropzone">
+                        <div class="subtitulo">
+                            <h2>Fila prioridades:</h2>
+                        </div>
+
+                        <ul class="fila_lista" id="fila_lista_prioridade">
+
+                        </ul>
+                    </div>
+                </article> `;
+          num = num + 1;
+          monstrandoLista();
+        }
+      }
+    </script>
+  </body>
+</html>
