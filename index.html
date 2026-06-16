@@ -674,11 +674,13 @@
 
       function remover(i) {
         let elementoRemover = fila[i];
-        let indiceElemento = fila.indexOf(elementoRemover);
+        let indiceElemento = fila_geral.indexOf(elementoRemover);
         if (indiceElemento !== -1) {
           fila_geral.splice(indiceElemento, 1);
-        } else {
-          let indiceElemento2 = fila.indexOf(elementoRemover);
+        } 
+        
+        let indiceElemento2 = fila_prioridade.indexOf(elementoRemover);
+        if(indiceElemento2 !== -1) {
           fila_prioridade.splice(indiceElemento2, 1);
         }
         fila.splice(i, 1);
